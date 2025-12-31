@@ -6,19 +6,19 @@ on:
   pull_request:
     branches: ["main"]
 
-  jobs:
-    test-code:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v4
-        - uses: astral-sh/setup-uv@v5
-        - run: uv python install 3.12
-        - run: uv sync --all-extras --dev
-        - run: uv run ruff check .
-        - run: uv run pytest
+jobs:
+  test-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.12
+      - run: uv sync --all-extras --dev
+      - run: uv run ruff check .
+      - run: uv run pytest
 
-      # deploy-production:
-      #   runs-on: ubuntu-latest
-      #   needs: test-code
-      #   steps:
-      #     -run : curl
+    # deploy-production:
+    #   runs-on: ubuntu-latest
+    #   needs: test-code
+    #   steps:
+    #     -run : curl
